@@ -9,7 +9,7 @@ public class Main {
 
         Bank bank = new Bank();
 
-        System.out.println("WELCOME TO KOWOPE BANK");
+        System.out.println("WELCOME TO OPEYEMI BANK");
 
         while (true) {
 
@@ -100,4 +100,3 @@ public class Main {
         }
     }
 }
- 

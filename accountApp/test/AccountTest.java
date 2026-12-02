@@ -25,6 +25,7 @@ public class AccountTest {
         assertEquals(0, opeyemi.getBalance("1234"));
     }
 
+
     @Test
     public void testMultipleDeposits_BalanceIs600() {
         Account opeyemi = new Account("1234");
@@ -54,6 +55,7 @@ public class AccountTest {
         assertEquals(100, opeyemi.getBalance("1234"));
     }
 
+
     @Test
     public void testWithdraw_NegativeAmount_BalanceIs0() {
         Account opeyemi = new Account("1234");
@@ -61,6 +63,7 @@ public class AccountTest {
         assertFalse(opeyemi.withdraw(-50, "1234"));
         assertEquals(0, opeyemi.getBalance("1234"));
     }
+
 
     @Test
     public void testWithdraw_WrongPin_BalanceUnchanged() {
@@ -71,6 +74,7 @@ public class AccountTest {
         assertFalse(opeyemi.withdraw(200, "2001"));
         assertEquals(500, opeyemi.getBalance("1234"));
     }
+
 
     @Test
     public void testGetBalance_WrongPin_ReturnsMinus1() {
@@ -88,6 +92,7 @@ public class AccountTest {
         assertEquals(0, opeyemi.getBalance("1234"));
     }
 
+
     @Test
     public void testWithdraw_WithCorrectPin_WithdrawalSuccessful() {
         Account opeyemi = new Account("1234");
@@ -97,4 +102,5 @@ public class AccountTest {
         assertTrue(opeyemi.withdraw(200, "1234"));
         assertEquals(300, opeyemi.getBalance("1234"));
     }
+
 }

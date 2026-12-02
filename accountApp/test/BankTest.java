@@ -1,14 +1,14 @@
 
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.testng.AssertJUnit.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BankTest {
 
     private Bank bank;
 
-    @BeforeMethod
+    @BeforeEach
     public void setup() {
         bank = new Bank();
     }
@@ -17,7 +17,7 @@ public class BankTest {
     public void testThatICanCreateABank() {
         assertNotNull(bank);
     }
-
+    
     @Test
     public void testThatICanCreateABank_AndRegisterAnAccount() {
         bank.registerAccount("1234");
@@ -117,4 +117,6 @@ public class BankTest {
 
         assertEquals(1000, bank.getBalance("1234"));
     }
+
+
 }

@@ -1,4 +1,6 @@
+import org.testng.annotations.Test;
 
+import static org.testng.AssertJUnit.*;
 
 public class MusicPlayerTest {
 
@@ -10,6 +12,8 @@ public class MusicPlayerTest {
 
         assertTrue(player.isPlaying());
     }
+
+
 
     @Test
     public void musicShouldPause() {
