@@ -19,13 +19,12 @@ public class Main {
         if (result != null) {
 
             System.out.println(
-                    state + " belongs to " + result
-            );
+                    state + " belongs to " + result);
 
         } else {
 
             System.out.println("Invalid state entered!");
         }
-        
+
     }
 }

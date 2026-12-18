@@ -1,6 +1,7 @@
 
 import org.testng.annotations.Test;
 
+import static org.testng.Assert.assertThrows;
 import static org.testng.AssertJUnit.*;
 
 public class AccountTest {
@@ -17,14 +18,18 @@ public class AccountTest {
     }
 
     @Test
-    public void testDeposit_NegativeAmount_BalanceIs0() {
+    public void testDeposit_NegativeAmount_ThrowsException() {
         Account opeyemi = new Account("1234");
 
-        opeyemi.deposit(-50);
-
-        assertEquals(0, opeyemi.getBalance("1234"));
+        assertThrows(IllegalArgumentException.class, () -> opeyemi.deposit(-50));
     }
 
+    @Test
+    public void testDeposit_ZeroAmount_ThrowsException() {
+        Account opeyemi = new Account("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> opeyemi.deposit(0));
+    }
 
     @Test
     public void testMultipleDeposits_BalanceIs600() {
@@ -55,18 +60,22 @@ public class AccountTest {
         assertEquals(100, opeyemi.getBalance("1234"));
     }
 
-
     @Test
-    public void testWithdraw_NegativeAmount_BalanceIs0() {
+    public void testWithdraw_NegativeAmount_ThrowsException() {
         Account opeyemi = new Account("1234");
 
-        assertFalse(opeyemi.withdraw(-50, "1234"));
-        assertEquals(0, opeyemi.getBalance("1234"));
+        assertThrows(IllegalArgumentException.class, () -> opeyemi.withdraw(-50, "1234"));
     }
 
+    @Test
+    public void testWithdraw_ZeroAmount_ThrowsException() {
+        Account opeyemi = new Account("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> opeyemi.withdraw(0, "1234"));
+    }
 
     @Test
-    public void testWithdraw_WrongPin_BalanceUnchanged() {
+    public void testWithdraw_WrongPin_ReturnsFalse() {
         Account opeyemi = new Account("1234");
 
         opeyemi.deposit(500);
@@ -75,14 +84,13 @@ public class AccountTest {
         assertEquals(500, opeyemi.getBalance("1234"));
     }
 
-
     @Test
-    public void testGetBalance_WrongPin_ReturnsMinus1() {
+    public void testGetBalance_WrongPin_ThrowsException() {
         Account opeyemi = new Account("1234");
 
         opeyemi.deposit(100);
 
-        assertEquals(-1, opeyemi.getBalance("0000"));
+        assertThrows(SecurityException.class, () -> opeyemi.getBalance("0000"));
     }
 
     @Test
@@ -92,6 +100,10 @@ public class AccountTest {
         assertEquals(0, opeyemi.getBalance("1234"));
     }
 
+    @Test
+    public void testCreateAccount_WithInvalidPin_ThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> new Account("123"));
+    }
 
     @Test
     public void testWithdraw_WithCorrectPin_WithdrawalSuccessful() {
@@ -102,5 +114,4 @@ public class AccountTest {
         assertTrue(opeyemi.withdraw(200, "1234"));
         assertEquals(300, opeyemi.getBalance("1234"));
     }
-
 }
