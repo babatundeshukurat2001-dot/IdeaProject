@@ -17,9 +17,10 @@ public class BankTest {
     public void testThatICanCreateABank() {
         assertNotNull(bank);
     }
-    
+
     @Test
     public void testThatICanCreateABank_AndRegisterAnAccount() {
+
         bank.registerAccount("1234");
 
         assertEquals(1, bank.getNumberOfAccounts());
@@ -27,6 +28,7 @@ public class BankTest {
 
     @Test
     public void testThatICanRegister_MultipleAccounts() {
+
         bank.registerAccount("1234");
         bank.registerAccount("5678");
 
@@ -35,6 +37,7 @@ public class BankTest {
 
     @Test
     public void testThatICanDepositIntoAnAccount() {
+
         bank.registerAccount("5678");
 
         bank.deposit(1000, "5678");
@@ -44,6 +47,7 @@ public class BankTest {
 
     @Test
     public void testThatICanWithdrawFromAnAccount() {
+
         bank.registerAccount("1234");
         bank.deposit(5000, "1234");
 
@@ -54,6 +58,7 @@ public class BankTest {
 
     @Test
     public void testThatICannotWithdrawMoreThanMyBalance() {
+
         bank.registerAccount("1234");
         bank.deposit(200, "1234");
 
@@ -64,6 +69,7 @@ public class BankTest {
 
     @Test
     public void testThatEachAccountHasItsOwnBalance() {
+
         bank.registerAccount("1234");
         bank.registerAccount("5678");
 
@@ -76,6 +82,7 @@ public class BankTest {
 
     @Test
     public void testThatWrongPinCannotAccessAccount() {
+
         bank.registerAccount("1234");
         bank.deposit(500, "1234");
 
@@ -84,6 +91,7 @@ public class BankTest {
 
     @Test
     public void testThatICanTransferMoneyFromOneAccountToAnother() {
+
         bank.registerAccount("1234");
         bank.registerAccount("5678");
 
@@ -97,6 +105,7 @@ public class BankTest {
 
     @Test
     public void testThatICannotTransferMoreThanMyBalance() {
+
         bank.registerAccount("1234");
         bank.registerAccount("5678");
 
@@ -110,6 +119,7 @@ public class BankTest {
 
     @Test
     public void testThatICannotTransferToAnAccountThatDoesNotExist() {
+
         bank.registerAccount("1234");
         bank.deposit(1000, "1234");
 
@@ -118,5 +128,26 @@ public class BankTest {
         assertEquals(1000, bank.getBalance("1234"));
     }
 
+    @Test
+    public void testThatICannotTransferToMyOwnAccount() {
 
+        bank.registerAccount("1234");
+        bank.deposit(1000, "1234");
+
+        assertFalse(bank.transfer(500, "1234", "1234"));
+
+        assertEquals(1000, bank.getBalance("1234"));
+    }
+
+    @Test
+    public void testThatICannotRegisterDuplicatePin() {
+
+        bank.registerAccount("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            bank.registerAccount("1234");
+        });
+
+        assertEquals(1, bank.getNumberOfAccounts());
+    }
 }

@@ -1,41 +1,49 @@
 
 public class Account {
 
+    private String pin;
     private int balance;
-    private final String pin;
 
     public Account(String pin) {
-        if (pin == null || pin.length() != 4) {
-            throw new IllegalArgumentException("PIN must be four characters long");
+
+        if (pin == null || !pin.matches("\\d{4}")) {
+            throw new IllegalArgumentException(
+                    "PIN must contain exactly four digits"
+            );
         }
+
         this.pin = pin;
         this.balance = 0;
     }
 
-    public void deposit(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Deposit amount cannot be negative");
-        }
 
-        if (amount == 0) {
-            throw new IllegalArgumentException("Deposit amount must be greater than zero");
+    public boolean verifyPin(String pin) {
+        return this.pin.equals(pin);
+    }
+
+
+    public void deposit(int amount) {
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                    "Deposit amount must be positive"
+            );
         }
 
         balance += amount;
     }
 
-    public boolean withdraw(int amount, String inputPin) {
 
-        if (amount < 0) {
-            throw new IllegalArgumentException("Withdrawal amount cannot be negative");
+    public boolean withdraw(int amount, String pin) {
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                    "Withdrawal amount must be positive"
+            );
         }
 
-        if (!pin.equals(inputPin)) {
-            return false;
-        }
-
-        if (amount == 0) {
-            throw new IllegalArgumentException("Withdrawal amount must be greater than zero");
+        if (!verifyPin(pin)) {
+            throw new SecurityException("Incorrect PIN");
         }
 
         if (amount > balance) {
@@ -46,9 +54,10 @@ public class Account {
         return true;
     }
 
-    public int getBalance(String inputPin) {
 
-        if (!pin.equals(inputPin)) {
+    public int getBalance(String pin) {
+
+        if (!verifyPin(pin)) {
             throw new SecurityException("Incorrect PIN");
         }
 

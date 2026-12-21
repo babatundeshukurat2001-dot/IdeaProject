@@ -5,18 +5,31 @@ public class Bank {
 
     private ArrayList<Account> accounts = new ArrayList<>();
 
+
     public void registerAccount(String pin) {
+
         Account account = new Account(pin);
+
+        if (findAccount(pin) != null) {
+            throw new IllegalArgumentException(
+                    "Account with this PIN already exists"
+            );
+        }
+
         accounts.add(account);
     }
+
 
     public int getNumberOfAccounts() {
         return accounts.size();
     }
 
+
     private Account findAccount(String pin) {
+
         for (Account account : accounts) {
-            if (account.getBalance(pin) != -1) {
+
+            if (account.verifyPin(pin)) {
                 return account;
             }
         }
@@ -24,35 +37,44 @@ public class Bank {
         return null;
     }
 
+
     public void deposit(int amount, String pin) {
+
         Account account = findAccount(pin);
 
-        if (account != null) {
-            account.deposit(amount);
+        if (account == null) {
+            throw new SecurityException("Account not found");
         }
+
+        account.deposit(amount);
     }
 
     public boolean withdraw(int amount, String pin) {
+
         Account account = findAccount(pin);
 
-        if (account != null) {
-            return account.withdraw(amount, pin);
+        if (account == null) {
+            return false;
         }
 
-        return false;
+        return account.withdraw(amount, pin);
     }
+
 
     public int getBalance(String pin) {
+
         Account account = findAccount(pin);
 
-        if (account != null) {
-            return account.getBalance(pin);
+        if (account == null) {
+            return -1;
         }
 
-        return -1;
+        return account.getBalance(pin);
     }
 
-    public boolean transfer(int amount, String senderPin, String receiverPin) {
+
+    public boolean transfer(int amount, String senderPin,
+                            String receiverPin) {
 
         Account sender = findAccount(senderPin);
         Account receiver = findAccount(receiverPin);
@@ -65,11 +87,17 @@ public class Bank {
             return false;
         }
 
-        if (sender.withdraw(amount, senderPin)) {
-            receiver.deposit(amount);
-            return true;
+
+        if (sender == receiver) {
+            return false;
         }
 
-        return false;
+        if (!sender.withdraw(amount, senderPin)) {
+            return false;
+        }
+
+        receiver.deposit(amount);
+
+        return true;
     }
 }
