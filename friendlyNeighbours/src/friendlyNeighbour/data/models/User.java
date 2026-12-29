@@ -1,45 +1,33 @@
-
 package friendlyNeighbour.data.models;
 
-public class User {
+public abstract class User {
 
     private int userId;
-    private String name;
-    private String email;
-    private String password;
+    private String fullName;
+    private String phoneNumber;
 
-    public User(int userId, String name, String email, String password) {
+    public User(int userId, String fullName, String phoneNumber) {
         this.userId = userId;
-        this.name = name;
-        this.email = email;
-        this.password = password;
-    }
-
-    public boolean register() {
-        return userId > 0 &&
-                name != null && !name.isBlank() &&
-                email != null && !email.isBlank() &&
-                password != null && !password.isBlank();
-    }
-
-    public boolean login(String email, String password) {
-        return this.email.equals(email) &&
-                this.password.equals(password);
+        this.fullName = fullName;
+        this.phoneNumber = phoneNumber;
     }
 
     public int getUserId() {
         return userId;
     }
 
-    public String getName() {
-        return name;
+    public String getFullName() {
+        return fullName;
     }
 
-    public String getEmail() {
-        return email;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public String getPassword() {
-        return password;
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 }
